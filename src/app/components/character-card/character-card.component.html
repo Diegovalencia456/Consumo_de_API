@@ -1,0 +1,74 @@
+
+<div class="loading-screen" *ngIf="loading">
+  <div class="loader-ring"></div>
+  <span class="loader-text">FETCHING DATA...</span>
+</div>
+
+
+<div class="error-screen" *ngIf="error">
+  <span class="error-text"> CONNECTION FAILED</span>
+</div>
+
+
+<div class="card" *ngIf="character && !loading">
+  <div class="corner corner-tl"></div>
+  <div class="corner corner-tr"></div>
+  <div class="corner corner-bl"></div>
+  <div class="corner corner-br"></div>
+
+  <div class="header">
+    <div class="header-dot"></div>
+    <span class="header-title">CHARACTER PROFILE</span>
+    <span class="header-id">{{ getPaddedId(character.id) }}</span>
+  </div>
+
+
+  <div class="image-section">
+    <img [src]="character.image" [alt]="character.name" class="char-img" />
+    <div class="image-overlay"></div>
+    <div class="image-hud">
+      <div class="hud-tag">{{ character.gender }}</div>
+      <div class="hud-tag">{{ character.type || 'Unknown' }}</div>
+    </div>
+    <div class="status-indicator">
+      <div class="status-dot" [ngClass]="getStatusClass(character.status)"></div>
+      <span class="status-label">{{ character.status | uppercase }}</span>
+    </div>
+  </div>
+
+ 
+  <div class="name-section">
+    <div class="char-name">{{ character.name }}</div>
+    <div class="char-species">{{ character.species }}</div>
+  </div>
+
+  <div class="divider"></div>
+
+ 
+  <div class="stats-grid">
+    <div class="stat">
+      <div class="stat-label">Origin</div>
+      <div class="stat-value">{{ character.origin.name }}</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Location</div>
+      <div class="stat-value">{{ character.location.name }}</div>
+    </div>
+  </div>
+
+  
+  <div class="episodes-section">
+    <div class="section-title">Episodes</div>
+    <div class="episode-list">
+      <span class="episode-tag" *ngFor="let ep of character.episode">
+        EP {{ getEpisodeNumber(ep) }}
+      </span>
+    </div>
+  </div>
+
+  
+  <div class="footer">
+    <span class="footer-url">{{ character.url }}</span>
+    <span class="footer-date">{{ getFormattedDate(character.created) }}</span>
+  </div>
+</div>
